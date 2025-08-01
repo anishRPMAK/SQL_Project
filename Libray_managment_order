@@ -1,0 +1,50 @@
+# SQL_Project
+How use the sql for begginner to intermediate .
+create database Library_Management_System;
+use Library_Management_System;
+
+/*THE USER INFORMATION TABLE CODE*/
+create table users
+(
+ user_id bigint primary key,
+ name varchar(100) unique,
+ email varchar(100)not null
+);
+
+ /*THE BOOKS TABLE CREATION CODE*/
+create table books
+(
+ product_sku bigint primary key,
+ tittle varchar(100),
+ price bigint
+);
+
+ /*THE ORDER TABLE CREATION CODE*/
+create table orders
+(
+  order_id bigint primary key,
+  user_id bigint,
+  product_sku bigint,
+  constraint FK_user foreign key(user_id)
+  references users(user_id),
+  constraint FK_books foreign key(product_sku)
+  references books(product_sku)
+);
+
+ /*THE USER TABLE INSERT CODE*/
+insert into users(user_id,name,email)values
+(10,"Anish","anishkumarak9352@gmail.com"),
+(11,"Bala","balaTiger45@gmail.com"),
+(15,"Sakthi","sakthikabur@gmail.com"),
+(13,"Arivu","arivalagan23@gmail.com");
+select *from users;
+
+ /*THE BOOKS TABLE INSERT CODE*/
+insert into books(product_sku,tittle,price)values
+(123,"aurora",15),(456,"Blind Lake",10),(789,"Invisible plants",25),(101,"The sparrow",15);
+select *from books;
+
+ /*THE ORDER TABLE INSERT CODE*/
+insert into orders(order_id,user_id,product_sku)values
+(93,11,123),(94,11,789),(95,13,789),(96,10,101);
+select *from orders;
